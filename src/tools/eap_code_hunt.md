@@ -122,7 +122,7 @@ All unrelated to the Gemini EAP:
   — `retrievalConfig` in a protobuf strings dump; unrelated.
 - Tau branch `wt-kimi-free-20260914` (`/home/toxic/estate/projects/tau`):
   `git grep` for all terms → zero hits.
-- `/home/toxic/super-ralph`: zero hits for all terms.
+- `/home/toxic/corral`: zero hits for all terms.
 - `~/Downloads`: zero hits (only legacy `[mcp_servers.*]` TOML in old
   monolith scripts).
 - `gemini-api-dev` / `gemini-api-integration` skill dirs: empty stubs.

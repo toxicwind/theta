@@ -15,31 +15,47 @@ export const EAP_PROJECT = Number(
 );
 export const EAP_MODEL = "gemini-flash-tool-retrieval";
 
-/** Pick the next live EAP key (GEMINI_EAP_KEY_1..6) that is present. */
+/**
+ * Pick the next live EAP key that is USABLE. The Interactions API needs a
+ * STANDARD `AIzaSy`-prefixed key; the migrated `AQ.` access-token keys are
+ * rejected with `ACCESS_TOKEN_TYPE_UNSUPPORTED` on generativelanguage. So we
+ * prefer an `AIzaSy` key from the pool before ever using an `AQ.` key.
+ */
 export function eapApiKey(pick?: number): string | undefined {
-  if (pick && process.env[`GEMINI_EAP_KEY_${pick}`])
-    return process.env[`GEMINI_EAP_KEY_${pick}`]!;
-  for (let i = 1; i <= 6; i++) {
-    const v = process.env[`GEMINI_EAP_KEY_${i}`];
+  const isStandard = (k: string | undefined) =>
+    !!k && (k.startsWith("AIza") || !k.startsWith("AQ"));
+  if (pick) {
+    const v = process.env[`GEMINI_EAP_KEY_${pick}`];
     if (v) return v;
   }
-  return process.env.GEMINI_EAP_API_KEY;
+  const all = [];
+  for (let i = 1; i <= 6; i++) {
+    const v = process.env[`GEMINI_EAP_KEY_${i}`];
+    if (v) all.push(v);
+  }
+  const fallback = process.env.GEMINI_EAP_API_KEY;
+  if (fallback) all.push(fallback);
+  return all.find(isStandard) ?? all[0] ?? undefined;
 }
 
 export interface EapAuth {
   "x-goog-api-key": string;
   "x-goog-user-project": string;
-  authorization?: string; // optional bearer bridge for the OpenAI-compat keypool
 }
 
-/** Build the verified EAP auth headers for a request. */
+/**
+ * Build the VERIFIED EAP auth headers for a request. The Interactions API
+ * (verified live + the EAP contract) accepts a STANDARD `AIzaSy` API key sent
+ * ONLY as `x-goog-api-key` + `x-goog-user-project`. It does NOT want a Bearer
+ * auth header — and the migrated `AQ.` access-token keys are REJECTED with
+ * `ACCESS_TOKEN_TYPE_UNSUPPORTED` on generativelanguage.googleapis.com, so a
+ * standard `AIzaSy` key is required. No `authorization` header.
+ */
 export function eapHeaders(apiKey = eapApiKey()): Record<string, string> {
-  const h: Record<string, string> = {
+  return {
     "x-goog-api-key": apiKey ?? "",
     "x-goog-user-project": String(EAP_PROJECT),
   };
-  if (apiKey) h.authorization = `Bearer ${apiKey}`;
-  return h;
 }
 
 export const EAP_AUTH_READY = {
