@@ -1,4 +1,4 @@
-"""Build the correct Gemini payload by pulling live gatehouse tools.
+"""Build the correct Gemini payload by pulling live thresher tools.
 
 Facts learned empirically:
   - Gemini `/v1beta/interactions` REJECTS `type: "mcp_server"` (400).
@@ -6,14 +6,14 @@ Facts learned empirically:
     `defer_loading: true` alongside `{"type": "tool_search"}`.
   - The server then performs tool_search against those declarations.
 
-So: fetch tools/list from gatehouse, convert each to a Gemini function
+So: fetch tools/list from thresher, convert each to a Gemini function
 declaration, add tool_search, and let Gemini do its own retrieval.
 """
 import json, sys, os
 sys.path.insert(0, os.path.expanduser("~/Estate"))
 from tools.mcp_client import connect
 
-SYSTEM_PROMPT = """You call tools through a gatehouse MCP server.
+SYSTEM_PROMPT = """You call tools through a thresher MCP server.
 
 MANDATORY WORKFLOW:
   1. Call retrieve_tools with a query describing what you need.
@@ -42,7 +42,7 @@ def build(input_text: str, *, session=None) -> dict:
     s = session or connect()
     tools = s.list_tools()
     if not tools:
-        raise RuntimeError("gatehouse returned no tools")
+        raise RuntimeError("thresher returned no tools")
     fns = [_fn_from_mcp(t) for t in tools]
     return {
         "model": "gemini-flash-tool-retrieval",

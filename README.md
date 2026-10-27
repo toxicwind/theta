@@ -37,7 +37,7 @@ router, not directly.
 | `src/eap-billing.ts` | Prepay/quota detection + the AI Studio unblock step. |
 | `src/eap-shim.mjs` | Minimal keypool-bridge shim (OpenAI → interactions). |
 | `src/eap-smoke.ts`/`.mjs` | Typed smoke (exit 0 / billing-blocked / error). |
-| `src/tools/payload_builder.py` | **Full tool-use builder**: pulls ALL live gatehouse MCP tools, converts each to a Gemini `function` with `defer_loading:true`, injects the MCP calling system prompt, adds `tool_search`. |
+| `src/tools/payload_builder.py` | **Full tool-use builder**: pulls ALL live thresher MCP tools, converts each to a Gemini `function` with `defer_loading:true`, injects the MCP calling system prompt, adds `tool_search`. |
 | `src/tools/eap_code_hunt.md` | The full EAP code hunt / protocol audit (incl. the OpenAI Responses `tool_search` overlap). |
 | `src/*.md` | `gemini-tool-retrieval*` + `gemini-key-conventions` reference docs (moved in). |
 
@@ -51,7 +51,7 @@ router, not directly.
 
 ```bash
 bun src/eap-smoke.ts          # typed probe/probe + billing-block detection
-python3 src/tools/payload_builder.py "your input"   # full gatehouse-MCP tool-use payload
+python3 src/tools/payload_builder.py "your input"   # full thresher-MCP tool-use payload
 ```
 
 ## Drop-in TODOs (embedded refs NOT moved, should import from theta)
