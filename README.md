@@ -1,4 +1,4 @@
-# @estate/theta — PRIVATE Estate EAP (Gemini Tool Retrieval) provider engine
+# @geode/opal — PRIVATE Estate EAP (Gemini Tool Retrieval) provider engine
 
 > **CONFIDENTIAL / PRIVATE.** This package is the estate's **EAP** (Gemini Tool
 > Retrieval EAP) integration. The scheme is confidential and this repository
@@ -45,7 +45,7 @@ router, not directly.
 
 - kappa-models `google` provider routes to `http://127.0.0.1:25109/gemini-eap-interactions`.
 - The keypool (`:25109`) is the EAP wire bridge; hodos (`:25193`) is the model router.
-- theta is the engine behind that `google`/EAP provider; callers use theta through the router.
+- opal is the engine behind that `google`/EAP provider; callers use opal through the router.
 
 ## Run it
 
@@ -54,14 +54,14 @@ bun src/eap-smoke.ts          # typed probe/probe + billing-block detection
 python3 src/tools/payload_builder.py "your input"   # full thresher-MCP tool-use payload
 ```
 
-## Drop-in TODOs (embedded refs NOT moved, should import from theta)
+## Drop-in TODOs (embedded refs NOT moved, should import from opal)
 
 - **`services/keypool/src/translate.ts`** (and `keypool/translate.py`) — the EAP wire
   translate (`OpenAiToInteractions` / `interactionsToOpenai`) is **physically embedded** in
-  the keypool; it should be refactored to import the theta client. `services/keypool/test/translate.test.ts`
+  the keypool; it should be refactored to import the opal client. `services/keypool/test/translate.test.ts`
   + `tests/openfang-eap-pipeline.test.ts` cover it.
 - **`ops/provider-endpoints/provider-endpoints.json`** — the `google` endpoint entry
-  (`502 missing` when the keypool EAP route is down) should reference theta.
+  (`502 missing` when the keypool EAP route is down) should reference opal.
 - **`config/kappa/kappa-models.json`** — `google` provider `baseUrl` stays the keypool.
 
 ## Billing status (EAP prepay)

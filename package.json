@@ -1,5 +1,9 @@
 {
-  "name": "@estate/theta",
+  "devDependencies": {
+    "@types/bun": "^1.4.4",
+    "bun-types": "^1.4.4"
+  },
+  "name": "@geode/opal",
   "version": "0.1.0",
   "description": "PRIVATE — Estate EAP (Gemini Tool Retrieval) provider engine, connected via hodos :25193 as the `google` provider. EAP material is confidential; this repo must remain private.",
   "private": true,
