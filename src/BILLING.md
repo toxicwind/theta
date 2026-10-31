@@ -1,5 +1,39 @@
 # Gemini EAP & Tool Retrieval — Live Verification Audit & Status
 
+## 0. 2026-10-31: the $80 credit drain — forensic verdict + fix (tau)
+
+**What happened to the ~$80 of prepay credits:** burned by a combination of
+
+1. **The 2026-06-19 Google policy kill**: *"Unrestricted API keys stopped
+   working on June 19, 2026"* (seen verbatim in AI Studio's API-keys UI) —
+   the estate's EAP keys went mass-401 "API key not valid" overnight. The
+   estate backlog had already recorded "Google migrated AI Studio keys".
+2. **A leaked key actively abused**: Google flagged a publicly exposed key
+   ("We detected a publicly exposed API key" in the same UI); the keyring
+   `GEMINI_EAP_KEY_6` returned **403 "reported as leaked"**; and gcloud
+   delete/update of that key FAILED_PRECONDITION with **"Active usage in
+   the last 7 days"** across `generativelanguage` + `geocoding-backend` +
+   `places-backend` — a third party was live-draining the project (Maps
+   geocoding scraping) while credits lasted.
+
+**The once-for-all fix (verified live, this date):**
+
+- `gcloud billing projects unlink gen-lang-client-0111199472` — billing
+  disabled; project dropped to **Free Tier** (a 402 key returns **200** on
+  real `generateContent` after the unlink — the skill's prediction held).
+- Leaked key `…0bUQ` (Generative Language API Key): deletion/update blocked
+  by the 7-day-active-usage precondition — **financial bleed already
+  stopped by the unlink** (abuser now burns Google's free tier, not ours).
+  Re-attempt `gcloud services api-keys delete` once usage ages out (parked).
+- Keyring rebuilt: dead `GEMINI_EAP_KEY_2..6` purged; **KEY_1 = the
+  "EAP Standard Key" `…Lb3o`** (restricted to generativelanguage, free-tier
+  live, `secretsmith env` verified). Keypool `gemini-eap*` pools report
+  `KEY_1: healthy`; end-to-end generation through `:25109` returned 200.
+
+**Standing rule:** never let EAP keys escape the keyring — no repo, no APK,
+no CSV export (PlayTorrio-lesson). Free tier + one restricted key is the
+steady state; re-add billing only deliberately.
+
 **Verified Live Date:** 2026-10-21
 **Status:** Hardcore End-to-End API Tested & Verified.
 
