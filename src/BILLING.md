@@ -42,4 +42,4 @@
 ## 2. To Unblock & Execute Tool Retrieval
 1. Navigate to `https://ai.studio/projects` (logged in with the Google account associated with the project).
 2. Go to Project Settings -> Billing -> Add prepay credits.
-3. Once credits are deposited, `node /home/toxic/estate/ops/gemini-eap/eap-smoke.mjs` immediately returns status 200 with active tool search steps.
+3. Once credits are deposited, `node /home/toxic/pens/estate/ops/gemini-eap/eap-smoke.mjs` immediately returns status 200 with active tool search steps.
