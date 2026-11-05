@@ -3,7 +3,8 @@
  *
  * This package consolidates the moved-in `ops/gemini-eap` EAP code (clients,
  * auth, billing, docs) into one Greek-named package that is the `google`
- * provider's EAP engine, connected **VIA hodos** (:25193 / :25109 keypool).
+ * provider's EAP engine, connected via the rhodochrosite router (:25193) /
+ * keypool (:25109).
  *
  * CONFIDENTIAL: EAP (Gemini Tool Retrieval EAP) material. Keep this repo
  * PRIVATE; do not share, push to a public remote, or discuss the scheme.
@@ -25,11 +26,11 @@ export * from "./eap-billing.ts";
 
 import { eapApiKey, EAP_PROJECT } from "./eap-auth.ts";
 
-/** The hodos-routed EAP provider identity: kappa-models `google` -> 25109 keypool -> hodos :25193. */
+/** The router-routed EAP provider identity: kappa-models `google` -> keypool :25109 -> rhodochrosite :25193. */
 export const THETA_PROVIDER = {
   name: "opal",
   display: "Estate EAP (Gemini Tool Retrieval)",
-  hodosRouter: process.env.HODOS_ROUTER ?? "http://127.0.0.1:25193/v1",
+  router: process.env.ESTATE_ROUTER ?? "http://127.0.0.1:25193/v1",
   keypool: process.env.GEMINI_EAP_ENDPOINT ?? "http://127.0.0.1:25109/gemini-eap-interactions",
   project: EAP_PROJECT,
   key: eapApiKey() ? "present" : "MISSING",
