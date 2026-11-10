@@ -22,18 +22,38 @@ export const EAP_MODEL = "gemini-flash-tool-retrieval";
  * prefer an `AIzaSy` key from the pool before ever using an `AQ.` key.
  */
 export function eapApiKey(pick?: number): string | undefined {
+  // Keyring SSOT gap-fill (AGENTS Rule 3, mirrors keypool config.ts): the
+  // keyring holds GEMINI_EAP_KEY_1..6; process env rarely has them outside
+  // keypool. Shell out to `kryptos env` once, cache, never log values.
+  let ringEnv: Record<string, string> | undefined;
+  const loadRing = (): Record<string, string> => {
+    if (ringEnv) return ringEnv;
+    ringEnv = {};
+    try {
+      const proc = Bun.spawnSync(["kryptos", "env"], { stdout: "pipe", stderr: "ignore" });
+      if (proc.exitCode === 0) {
+        for (const line of new TextDecoder().decode(proc.stdout).split("\n")) {
+          const m = line.match(/^([A-Z0-9_]+)='(.*)'$/);
+          if (m) ringEnv[m[1]!] = m[2]!;
+        }
+      }
+    } catch {
+      /* keyring unavailable — env-only */
+    }
+    return ringEnv;
+  };
   const isStandard = (k: string | undefined) =>
     !!k && (k.startsWith("AIza") || !k.startsWith("AQ"));
   if (pick) {
-    const v = process.env[`GEMINI_EAP_KEY_${pick}`];
+    const v = process.env[`GEMINI_EAP_KEY_${pick}`] ?? loadRing()[`GEMINI_EAP_KEY_${pick}`];
     if (v) return v;
   }
   const all = [];
   for (let i = 1; i <= 6; i++) {
-    const v = process.env[`GEMINI_EAP_KEY_${i}`];
+    const v = process.env[`GEMINI_EAP_KEY_${i}`] ?? loadRing()[`GEMINI_EAP_KEY_${i}`];
     if (v) all.push(v);
   }
-  const fallback = process.env.GEMINI_EAP_API_KEY;
+  const fallback = process.env.GEMINI_EAP_API_KEY ?? loadRing().GEMINI_EAP_API_KEY;
   if (fallback) all.push(fallback);
   return all.find(isStandard) ?? all[0] ?? undefined;
 }
