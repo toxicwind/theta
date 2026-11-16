@@ -111,7 +111,7 @@ generates, in order:
 1. `roost/generated/providers.{json,go,rs}`
 2. `proxy/src/roost_providers.rs` — via `bun scripts/sync-roost-providers.ts --write`
    (**easy to forget; hodos will serve the previous catalog until you do**)
-3. `~/.tau/models.yml` and `estate/config/tau/models.yml` — both written directly by
+3. `~/.tau/models.yml` and `Pens/config/tau/models.yml` — both written directly by
    `roost/scripts/build.ts`. Never hand-edit `config/tau/models.yml`; the next build
    overwrites it.
 
@@ -134,5 +134,5 @@ cp target/release/hodos /home/toxic/.hodos/hodos   # daemon runs this copy
   **ignores an explicit `apiKey` constructor argument** when either is set. For probes use
   `env -u GOOGLE_API_KEY -u GEMINI_API_KEY`.
 - `HODOS_API_KEY` shares a value with `NVIDIA_API_KEY` in `.secrets`. hodos clients must
-  send `Authorization: Bearer $HODOS_API_KEY`; the literal `local-estate` in
+  send `Authorization: Bearer $HODOS_API_KEY`; the literal `local-Pens` in
   `pitchfork.toml` is rejected by the proxy.

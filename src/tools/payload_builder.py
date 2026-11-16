@@ -10,7 +10,7 @@ So: fetch tools/list from thresher, convert each to a Gemini function
 declaration, add tool_search, and let Gemini do its own retrieval.
 """
 import json, sys, os
-sys.path.insert(0, os.path.expanduser("~/Estate"))
+sys.path.insert(0, os.path.expanduser("~/Pens"))
 from tools.mcp_client import connect
 
 SYSTEM_PROMPT = """You call tools through a thresher MCP server.

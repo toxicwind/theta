@@ -4,7 +4,7 @@ Auto-backfilled from git history 2026-11-02 (real commits only).
 
 ## 2026-10-31
 - docs(billing): 2026-10-31 forensics — $80 drained by June-19 unrestricted-key kill + leaked-key abuse (geocodi (32cf658)
-- docs(opal): repoint ghost /home/toxic/estate paths to pens/estate (single-truth lease) (2d5c42f)
+- docs(opal): repoint ghost /home/toxic/pens/Pens paths to pens/Pens (single-truth lease) (2d5c42f)
 
 ## 2026-10-30
 - chore(eidos): apply bun-scaffold bunfig + infra drop-in env (qdrant/hindsight/kafka/redis) — eidos is the pare (44e079e)
@@ -19,5 +19,5 @@ Auto-backfilled from git history 2026-11-02 (real commits only).
 
 ## 2026-10-21
 - chore: move eap_code_hunt (leaked at tools/) into theta (14029dc)
-- feat(legacy-keypool): absorb estate-root keypool/ EAP Python code into theta (confidential home); document int (b0d5fa6)
-- feat(theta): private Estate EAP (Gemini Tool Retrieval) provider engine, connected via hodos (1ffa938)
+- feat(legacy-keypool): absorb Pens-root keypool/ EAP Python code into theta (confidential home); document int (b0d5fa6)
+- feat(theta): private Pens EAP (Gemini Tool Retrieval) provider engine, connected via hodos (1ffa938)

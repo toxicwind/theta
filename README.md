@@ -1,6 +1,6 @@
-# @geode/opal — PRIVATE Estate EAP (Gemini Tool Retrieval) provider engine
+# @geode/opal — PRIVATE Pens EAP (Gemini Tool Retrieval) provider engine
 
-> **CONFIDENTIAL / PRIVATE.** This package is the estate's **EAP** (Gemini Tool
+> **CONFIDENTIAL / PRIVATE.** This package is the Pens's **EAP** (Gemini Tool
 > Retrieval EAP) integration. The scheme is confidential and this repository
 > **must remain private** — never push to a public remote, never share the
 > protocol details or the project key id (`654595778272`).
@@ -9,7 +9,7 @@
 
 ## What this is
 
-The consolidated home for the estate's Gemini **EAP / gemini-flash-tool-retrieval**
+The consolidated home for the Pens's Gemini **EAP / gemini-flash-tool-retrieval**
 Integration API code. It is the `google` provider's EAP engine, **connected via
 hodos** (`:25193`) / the keypool (`:25109`) — consumers reach it through the
 router, not directly.

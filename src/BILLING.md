@@ -6,8 +6,8 @@
 
 1. **The 2026-06-19 Google policy kill**: *"Unrestricted API keys stopped
    working on June 19, 2026"* (seen verbatim in AI Studio's API-keys UI) —
-   the estate's EAP keys went mass-401 "API key not valid" overnight. The
-   estate backlog had already recorded "Google migrated AI Studio keys".
+   the Pens's EAP keys went mass-401 "API key not valid" overnight. The
+   Pens backlog had already recorded "Google migrated AI Studio keys".
 2. **A leaked key actively abused**: Google flagged a publicly exposed key
    ("We detected a publicly exposed API key" in the same UI); the keyring
    `GEMINI_EAP_KEY_6` returned **403 "reported as leaked"**; and gcloud
@@ -76,4 +76,4 @@ steady state; re-add billing only deliberately.
 ## 2. To Unblock & Execute Tool Retrieval
 1. Navigate to `https://ai.studio/projects` (logged in with the Google account associated with the project).
 2. Go to Project Settings -> Billing -> Add prepay credits.
-3. Once credits are deposited, `node /home/toxic/pens/estate/ops/gemini-eap/eap-smoke.mjs` immediately returns status 200 with active tool search steps.
+3. Once credits are deposited, `node /home/toxic/pens/Pens/ops/gemini-eap/eap-smoke.mjs` immediately returns status 200 with active tool search steps.

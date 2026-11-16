@@ -1,5 +1,5 @@
 /**
- * @estate/opal — PRIVATE Estate EAP provider engine (Gemini Tool Retrieval).
+ * @Pens/opal — PRIVATE Pens EAP provider engine (Gemini Tool Retrieval).
  *
  * This package consolidates the moved-in `ops/gemini-eap` EAP code (clients,
  * auth, billing, docs) into one Greek-named package that is the `google`
@@ -29,7 +29,7 @@ import { eapApiKey, EAP_PROJECT } from "./eap-auth.ts";
 /** The router-routed EAP provider identity: kappa-models `google` -> keypool :25109 -> rhodochrosite :25193. */
 export const THETA_PROVIDER = {
   name: "opal",
-  display: "Estate EAP (Gemini Tool Retrieval)",
+  display: "Pens EAP (Gemini Tool Retrieval)",
   router: process.env.ESTATE_ROUTER ?? "http://127.0.0.1:25193/v1",
   keypool: process.env.GEMINI_EAP_ENDPOINT ?? "http://127.0.0.1:25109/gemini-eap-interactions",
   project: EAP_PROJECT,
