@@ -1,5 +1,5 @@
 // eap-shim.mjs — minimal Bun/Node client for the Gemini EAP Tool Retrieval
-// lane, riding the estate keypool's OpenAI-compatible endpoint.
+// lane, riding the pens keypool's OpenAI-compatible endpoint.
 //
 // The keypool pool `gemini-eap-interactions` (:25109) owns the
 // OpenAI <-> Gemini Interactions translate (see services/keypool/src/translate.ts),

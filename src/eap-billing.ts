@@ -6,6 +6,8 @@
  * AI Studio), and supports retry-after/backoff when quota resets.
  */
 
+import { AI_STUDIO_BILLING_URL, EAP_BILLING_HINTS } from "./constants.ts";
+
 export interface BillingState {
   blocked: boolean;
   status: number;
@@ -13,21 +15,12 @@ export interface BillingState {
   retryAfterSec?: number;
 }
 
-const PREPAY_HINTS = [
-  "prepayment",
-  "prepay",
-  "credits are depleted",
-  "RESOURCE_EXHAUSTED",
-  "billing",
-  "quota",
-];
-
 /** Detect the EAP billing block from an HTTP status + parsed body. */
 export function classifyBilling(status: number, body: unknown): BillingState {
   if (status !== 402 && status !== 429) return { blocked: false, status };
   const text =
     typeof body === "string" ? body : JSON.stringify(body ?? "").toLowerCase();
-  const reason = PREPAY_HINTS.find((h) =>
+  const reason = EAP_BILLING_HINTS.find((h) =>
     text.toLowerCase().includes(h.toLowerCase()),
   );
   return {
@@ -38,8 +31,6 @@ export function classifyBilling(status: number, body: unknown): BillingState {
     retryAfterSec: undefined,
   };
 }
-
-export const AI_STUDIO_BILLING_URL = "https://ai.studio/projects";
 
 /** Human step to unblock (for docs/logs). */
 export function unblockStep(): string {

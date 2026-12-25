@@ -23,7 +23,7 @@ layer* (`defer_loading`, `tool_search`, `ToolRetrieval`,
 `gs://gemini-api-eap-sdks/toolRetrieval/`), which are a private fork sharing
 the version number with a public release that lacks the feature. Real code
 options: (a) fetch the preview builds from the EAP bucket (needs Google-issued
-access; gsutil not installed on awrawr-pc), or (b) hand-roll the wire shapes in
+access; gsutil not installed on pens), or (b) hand-roll the wire shapes in
 Pens-router-ts against `/v1beta/interactions` from the verified spec.
 Live verification remains blocked only by billing (429, project prepay
 depleted).

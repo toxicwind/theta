@@ -10,10 +10,8 @@
  * rejects a `google/models/` prefix.
  */
 
-export const EAP_PROJECT = Number(
-  process.env.GEMINI_EAP_PROJECT ?? 654595778272,
-);
-export const EAP_MODEL = "gemini-flash-tool-retrieval";
+export { EAP_PROJECT, EAP_MODEL } from "./constants.ts";
+import { EAP_MODEL as EAP_MODEL_LOCAL, EAP_PROJECT as EAP_PROJECT_LOCAL } from "./constants.ts";
 
 /**
  * Pick the next live EAP key that is USABLE. The Interactions API needs a
@@ -74,12 +72,12 @@ export interface EapAuth {
 export function eapHeaders(apiKey = eapApiKey()): Record<string, string> {
   return {
     "x-goog-api-key": apiKey ?? "",
-    "x-goog-user-project": String(EAP_PROJECT),
+    "x-goog-user-project": String(EAP_PROJECT_LOCAL),
   };
 }
 
 export const EAP_AUTH_READY = {
   module: true,
-  model: EAP_MODEL,
-  project: EAP_PROJECT,
+  model: EAP_MODEL_LOCAL,
+  project: EAP_PROJECT_LOCAL,
 };

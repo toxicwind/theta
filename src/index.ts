@@ -3,7 +3,7 @@
  *
  * This package consolidates the moved-in `ops/gemini-eap` EAP code (clients,
  * auth, billing, docs) into one Greek-named package that is the `google`
- * provider's EAP engine, connected via the rhodochrosite router (:25193) /
+ * provider's EAP engine, connected via the mimetite router (:25193) /
  * keypool (:25109).
  *
  * CONFIDENTIAL: EAP (Gemini Tool Retrieval EAP) material. Keep this repo
@@ -18,20 +18,25 @@
  *   NOTE: only the Interactions API supports tool retrieval (generateContent does not).
  *   server-side + client-side tool_search are mutually exclusive; defer_loading
  *   REQUIRES a {"type":"tool_search"} in the same request.
+ *
+ * SINGLE SOURCE OF TRUTH: All EAP constants, endpoints, and configuration live
+ * in this package. External code MUST import from @geode/opal, never hardcode.
  */
 
 export * from "./eap-auth.ts";
 export * from "./eap-client.ts";
 export * from "./eap-billing.ts";
+export * from "./constants.ts";
 
-import { eapApiKey, EAP_PROJECT } from "./eap-auth.ts";
+import { eapApiKey } from "./eap-auth.ts";
+import { EAP_PROJECT, EAP_MODEL, EAP_PROVIDER_NAME, EAP_PROVIDER_DISPLAY, EAP_PROVIDER_ROUTER, KEYPOOL_ENDPOINT } from "./constants.ts";
 
-/** The router-routed EAP provider identity: kappa-models `google` -> keypool :25109 -> rhodochrosite :25193. */
+/** The router-routed EAP provider identity: kappa-models `google` -> keypool :25109 -> mimetite :25193. */
 export const THETA_PROVIDER = {
-  name: "opal",
-  display: "Pens EAP (Gemini Tool Retrieval)",
-  router: process.env.ESTATE_ROUTER ?? "http://127.0.0.1:25193/v1",
-  keypool: process.env.GEMINI_EAP_ENDPOINT ?? "http://127.0.0.1:25109/gemini-eap-interactions",
+  name: EAP_PROVIDER_NAME,
+  display: EAP_PROVIDER_DISPLAY,
+  router: EAP_PROVIDER_ROUTER,
+  keypool: KEYPOOL_ENDPOINT,
   project: EAP_PROJECT,
   key: eapApiKey() ? "present" : "MISSING",
 } as const;
