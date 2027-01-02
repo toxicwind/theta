@@ -3,12 +3,12 @@
 Auto-backfilled from git history 2026-11-02 (real commits only).
 
 ## 2026-10-31
-- docs(billing): 2026-10-31 forensics — $80 drained by June-19 unrestricted-key kill + leaked-key abuse (geocodi (32cf658)
+- docs(billing): 2026-10-31 forensics -- $80 drained by June-19 unrestricted-key kill + leaked-key abuse (geocodi (32cf658)
 - docs(opal): repoint ghost /home/toxic/pens/Pens paths to pens/Pens (single-truth lease) (2d5c42f)
 
 ## 2026-10-30
-- chore(eidos): apply bun-scaffold bunfig + infra drop-in env (qdrant/hindsight/kafka/redis) — eidos is the pare (44e079e)
-- opal: theta -> geode mineral rename (private Gemini EAP provider engine) — product now @geode/opal (c82fc08)
+- chore(eidos): apply bun-scaffold bunfig + infra drop-in env (qdrant/hindsight/kafka/redis) -- eidos is the pare (44e079e)
+- opal: theta -> geode mineral rename (private Gemini EAP provider engine) -- product now @geode/opal (c82fc08)
 
 ## 2026-10-27
 - Merge remote-tracking branch 'origin/main' (a061e4f)
